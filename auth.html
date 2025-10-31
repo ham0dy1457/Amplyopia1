@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login / Register - VisionCare</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 60px auto;
+            padding: 32px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+        .auth-container h1 {
+            margin: 0 0 24px;
+            text-align: center;
+        }
+        .auth-form {
+            display: grid;
+            gap: 16px;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            font-size: 16px;
+        }
+        .auth-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .auth-form button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+        }
+        .auth-toggle {
+            text-align: center;
+            margin-top: 16px;
+            color: var(--muted);
+        }
+        .auth-toggle button {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
+        }
+        .error-message {
+            color: #ff6666;
+            font-size: 14px;
+            margin-top: -8px;
+            text-align: center;
+        }
+        .success-message {
+            color: #1fcf80;
+            font-size: 14px;
+            margin-top: -8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <button class="back-btn" id="back-btn" aria-label="Go back">←</button>
+            <a class="logo" href="index.html">VisionCare</a>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="auth-container">
+                <h1 id="auth-title">Login</h1>
+                <form id="auth-form" class="auth-form">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <div id="auth-message" class="error-message" style="display: none;"></div>
+                    <button type="submit" class="btn primary" id="auth-submit-btn">Login</button>
+                </form>
+                <div class="auth-toggle">
+                    <span id="toggle-text">Don't have an account? </span>
+                    <button type="button" id="toggle-auth">Register</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+
